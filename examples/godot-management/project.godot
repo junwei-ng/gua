@@ -1,0 +1,16 @@
+config_version=5
+
+[application]
+config/name="Allocation desk"
+run/main_scene="res://Desk.tscn"
+config/features=PackedStringArray("4.7", "C#")
+
+[dotnet]
+project/assembly_name="Management"
+
+[display]
+window/size/viewport_width=800
+window/size/viewport_height=760
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
