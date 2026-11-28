@@ -19,6 +19,11 @@ public partial class Main : Control
 
     public override void _Ready()
     {
+        if (ushort.TryParse(OS.GetEnvironment("GUA_BRIDGE_PORT"), out var port))
+        {
+            InspectorBridgePort = port;
+        }
+
         _loading = false;
         BuildUi();
         _gua.Attach(this);
