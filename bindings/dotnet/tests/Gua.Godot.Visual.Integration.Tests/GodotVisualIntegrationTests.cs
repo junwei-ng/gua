@@ -213,7 +213,7 @@ public sealed class GodotVisualIntegrationTests
         using var headless = GodotSceneTestHost.Load("res://Main.tscn", new GodotSceneTestHostOptions
         {
             GodotExecutablePath = Environment.GetEnvironmentVariable("GODOT_EXECUTABLE"),
-            ProjectPath = Path.Combine(FindRepositoryRoot(), "examples", "godot-gdscript"),
+            ProjectPath = GodotExampleProjects.Resolve("godot-gdscript"),
             UseAvailableBridgePort = true,
             Headless = true,
             ConnectTimeout = TimeSpan.FromSeconds(15),
@@ -261,7 +261,7 @@ public sealed class GodotVisualIntegrationTests
         var host = GodotSceneTestHost.LoadRendered("res://Main.tscn", new GodotSceneTestHostOptions
         {
             GodotExecutablePath = Environment.GetEnvironmentVariable("GODOT_EXECUTABLE"),
-            ProjectPath = Path.Combine(FindRepositoryRoot(), "examples", "godot-gdscript"),
+            ProjectPath = GodotExampleProjects.Resolve("godot-gdscript"),
             UseAvailableBridgePort = true,
             ConnectTimeout = TimeSpan.FromSeconds(15),
             RequestTimeout = TimeSpan.FromSeconds(10),
@@ -324,7 +324,7 @@ public sealed class GodotVisualIntegrationTests
         return GodotSceneTestHost.Load("res://Main.tscn", new GodotSceneTestHostOptions
         {
             GodotExecutablePath = Environment.GetEnvironmentVariable("GODOT_EXECUTABLE"),
-            ProjectPath = Path.Combine(FindRepositoryRoot(), "examples", "godot-gdscript"),
+            ProjectPath = GodotExampleProjects.Resolve("godot-gdscript"),
             BridgeUrl = $"ws://127.0.0.1:{port}",
             Headless = false,
             ConnectTimeout = TimeSpan.FromSeconds(15),
@@ -345,7 +345,7 @@ public sealed class GodotVisualIntegrationTests
         return GodotSceneTestHost.LoadRendered("res://Main.tscn", new GodotSceneTestHostOptions
         {
             GodotExecutablePath = Environment.GetEnvironmentVariable("GODOT_EXECUTABLE"),
-            ProjectPath = Path.Combine(FindRepositoryRoot(), "examples", "godot-gdscript"),
+            ProjectPath = GodotExampleProjects.Resolve("godot-gdscript"),
             UseAvailableBridgePort = true,
             ConnectTimeout = TimeSpan.FromSeconds(15),
             RequestTimeout = TimeSpan.FromSeconds(10),
@@ -359,12 +359,5 @@ public sealed class GodotVisualIntegrationTests
             },
             AdditionalArguments = ["--display-driver", "windows", "--rendering-method", "gl_compatibility", "--resolution", "1280x720"],
         });
-    }
-
-    private static string FindRepositoryRoot()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-            if (File.Exists(Path.Combine(directory.FullName, "CMakePresets.json"))) return directory.FullName;
-        throw new DirectoryNotFoundException("Could not locate the Gua repository root from the test output directory.");
     }
 }
