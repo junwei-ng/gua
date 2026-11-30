@@ -106,6 +106,19 @@ bot, or full UI framework.
 - Keep sensitive input out of logs, diagnostics, errors, recordings, and review
   artifacts while preserving safe replay references.
 
+## CI Efficiency
+
+- Follow [the CI efficiency policy](docs/ci-efficiency.md). Batch coherent pushes
+  and perform focused local checks before requesting hosted verification.
+- Keep iterative PR work in draft; ready PRs retain the existing complete check
+  matrix. Do not treat deferred or cancelled checks as passing evidence.
+- New workflows, matrices, retries, platforms or schedules must explain expected
+  frequency, job ceilings, cache/artifact reuse and preserved acceptance coverage.
+- Keep exact-source main and release artifacts reliable for downstream consumers;
+  cancel superseded PR work without cancelling active release publication.
+- Do not add paid runners or expose private account budgets without explicit
+  authorization. Public standard-runner availability is not an efficiency waiver.
+
 ## Automatic Audit Gate
 
 - After changing repository content, including adding an untracked file,
