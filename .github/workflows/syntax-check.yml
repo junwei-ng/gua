@@ -2,14 +2,21 @@ name: Syntax Check
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches:
       - main
 
+concurrency:
+  group: syntax-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   release-visible-version:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Release visible version metadata
     runs-on: windows-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Verify tag-driven Inspector and packaged Godot versions
@@ -17,6 +24,7 @@ jobs:
         run: scripts/test-release-visible-version.ps1
 
   godot-desktop-addon-contract:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Godot desktop / ${{ matrix.rid }}
     needs: pack-native-nuget
     strategy:
@@ -181,6 +189,7 @@ jobs:
           if-no-files-found: ignore
 
   godot-web-addon-contract:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Godot Web Debug / Release
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -240,6 +249,7 @@ jobs:
           retention-days: 3
 
   portable-native:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Native bridge / ${{ matrix.rid }}
     strategy:
       fail-fast: false
@@ -270,6 +280,7 @@ jobs:
             core-file: build/portable/native/gua-core/libgua.dylib
             runtime-file: build/portable/native/gua-runtime/libgua_runtime.dylib
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -331,9 +342,11 @@ jobs:
           if-no-files-found: error
 
   pack-native-nuget:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Pack native NuGet contract
     needs: portable-native
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -390,6 +403,7 @@ jobs:
           if-no-files-found: error
 
   package-smoke:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Package smoke / ${{ matrix.rid }}
     needs: pack-native-nuget
     strategy:
@@ -405,6 +419,7 @@ jobs:
           - os: macos-latest
             rid: osx-arm64
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -484,8 +499,10 @@ jobs:
           GUA_RUNTIME_NATIVE_DIR: ""
 
   cpp:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: C++ / CMake
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -499,8 +516,10 @@ jobs:
           ctest --test-dir build/cpp --output-on-failure
 
   csharp:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: C# / dotnet
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -579,8 +598,10 @@ jobs:
           GUA_RUNTIME_NATIVE_DIR: ${{ github.workspace }}/build/dotnet-native/native/gua-runtime
 
   typescript:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: TypeScript / tsc
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

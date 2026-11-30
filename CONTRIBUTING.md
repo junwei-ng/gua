@@ -22,3 +22,11 @@ be added without redesigning the ABI.
 - Include tests or examples for behavior changes.
 - Do not commit build outputs, dependency directories, local caches, or generated
   artifacts unless they are intentionally source-controlled fixtures.
+
+## CI efficiency
+
+Follow [the CI efficiency policy](docs/ci-efficiency.md). Run focused local
+validation and keep iterative work in draft. Ready PRs run the existing complete
+checks; superseded PR runs are cancelled. Main and release evidence remains
+available for its exact source and consumers. CI changes should explain trigger
+frequency, platforms, job timeouts, reuse opportunities and preserved coverage.

@@ -23,6 +23,10 @@ permissions:
   contents: read
   actions: read
 
+concurrency:
+  group: unity-candidate-${{ github.ref }}-${{ inputs.source_commit }}-${{ inputs.package_run_id }}-${{ inputs.extended_routes }}-${{ inputs.candidate_run_id }}
+  cancel-in-progress: false
+
 env:
   GUA_BUILD_ID: ${{ inputs.source_commit }}
   GUA_NATIVE_DIR: ''
@@ -33,6 +37,7 @@ jobs:
     if: ${{ !inputs.extended_routes }}
     name: Pin candidate and assemble desktop native payload
     runs-on: macos-latest
+    timeout-minutes: 120
     steps:
       - name: Validate candidate source run
         shell: pwsh
@@ -71,6 +76,7 @@ jobs:
     name: Compile and package candidate UPM
     needs: native
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment:
       name: release
       deployment: false
@@ -131,6 +137,7 @@ jobs:
     name: Build candidate Mono Player / ${{ matrix.rid }}
     needs: package
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment:
       name: release
       deployment: false
@@ -216,6 +223,7 @@ jobs:
             runner: macos-latest
             player: GuaUnityFixture.app
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -268,6 +276,7 @@ jobs:
   remaining-pin:
     if: ${{ inputs.extended_routes }}
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Require successful identified artifact runs
         shell: pwsh
@@ -287,6 +296,7 @@ jobs:
     name: Actual archive Editor Play Mode / linux-x64
     needs: remaining-pin
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment:
       name: release
       deployment: false
@@ -350,6 +360,7 @@ jobs:
     name: Build actual archive spatial fixtures / ${{ matrix.rid }}
     needs: remaining-pin
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment:
       name: release
       deployment: false
@@ -420,6 +431,7 @@ jobs:
           - rid: osx-arm64
             runner: macos-latest
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
     env:
       GUA_RECIPE_ID: ${{ github.sha }}
     steps:

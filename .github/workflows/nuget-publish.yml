@@ -37,6 +37,7 @@ jobs:
             core-file: build/native/native/gua-core/libgua.dylib
             runtime-file: build/native/native/gua-runtime/libgua_runtime.dylib
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -76,6 +77,7 @@ jobs:
     name: Pack .NET packages
     needs: native-assets
     runs-on: windows-latest
+    timeout-minutes: 120
     outputs:
       version: ${{ steps.version.outputs.version }}
     environment: release
@@ -213,6 +215,7 @@ jobs:
           - os: macos-latest
             rid: osx-arm64
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -254,6 +257,7 @@ jobs:
       - pack
       - package-smoke
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment: release
     steps:
       - name: Download package artifacts

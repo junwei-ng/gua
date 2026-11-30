@@ -1,13 +1,19 @@
 name: Remote build variants
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: remote-variants-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   windows-variants:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Remote variant / ${{ matrix.name }}
     runs-on: windows-latest
     timeout-minutes: 45
@@ -76,8 +82,10 @@ jobs:
             build/cfg-*/**
           if-no-files-found: error
   package-mixing:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     needs: windows-variants
     runs-on: windows-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -100,7 +108,9 @@ jobs:
             build/unity-mixing-*/result.json
           if-no-files-found: error
   web-variants:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -123,7 +133,9 @@ jobs:
           path: build/web-release/stage/unity-web
           if-no-files-found: error
   portable-distribution:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:

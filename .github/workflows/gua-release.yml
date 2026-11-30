@@ -16,6 +16,7 @@ jobs:
   windows-assets:
     name: Build Windows release assets
     runs-on: windows-latest
+    timeout-minutes: 120
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
@@ -174,6 +175,7 @@ jobs:
             core-file: build/native/native/gua-core/libgua.dylib
             runtime-file: build/native/native/gua-runtime/libgua_runtime.dylib
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -247,6 +249,7 @@ jobs:
       - windows-assets
       - portable-native
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     outputs:
       version: ${{ needs.windows-assets.outputs.version }}
     steps:
@@ -327,6 +330,7 @@ jobs:
           - os: macos-latest
             rid: osx-arm64
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -357,6 +361,7 @@ jobs:
       - windows-assets
       - portable-native
     runs-on: macos-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -418,6 +423,7 @@ jobs:
     name: Build browser native assets
     needs: windows-assets
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -469,6 +475,7 @@ jobs:
       - portable-native
       - web-native
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -515,6 +522,7 @@ jobs:
       - web-native
       - unity-desktop-native
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment: release
     steps:
       - name: Check out repository
@@ -584,6 +592,7 @@ jobs:
       - windows-assets
       - unity-package
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment: release
     strategy:
       fail-fast: false
@@ -672,6 +681,7 @@ jobs:
             target: StandaloneOSX
             kind: macos
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -759,6 +769,7 @@ jobs:
             runner: macos-latest
             kind: macos
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -804,6 +815,7 @@ jobs:
       - unity-editor-smoke
       - godot-addon
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

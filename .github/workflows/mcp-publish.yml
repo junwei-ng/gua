@@ -17,6 +17,7 @@ jobs:
   publish:
     name: Publish MCP packages to npm
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     environment: release
     steps:
       - name: Check out repository
